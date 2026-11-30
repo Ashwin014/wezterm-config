@@ -10,7 +10,7 @@ function module.apply_to_config(config)
 	-- config.font = wezterm.font("Fira Code")
 	-- config.font = wezterm.font("Annotation Mono")
 	-- config.font = wezterm.font("Kode Mono")
-	config.font = wezterm.font("0xProto Nerd Font")
+	-- config.font = wezterm.font("0xProto Nerd Font")
 	-- config.font = wezterm.font("Lilex Nerd Font")
 	-- config.font = wezterm.font("Hurmit Nerd Font")
 	-- config.font = wezterm.font("VictorMono NF")
@@ -18,6 +18,7 @@ function module.apply_to_config(config)
 	-- config.font = wezterm.font("Fragment Mono")
 	-- config.font = wezterm.font("Buena Mono")
 	config.font_size = 11.0
+	config.line_height = 1.1
 
 	-- Background color presets: add the hex colors for the themes you use regularly.
 	-- Each theme has both a dark background and a light background.
