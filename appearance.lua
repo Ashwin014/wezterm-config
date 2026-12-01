@@ -18,7 +18,7 @@ function module.apply_to_config(config)
 	-- config.font = wezterm.font("Fragment Mono")
 	-- config.font = wezterm.font("Buena Mono")
 	config.font_size = 11.0
-	config.line_height = 1.1
+	-- config.line_height = 1.1
 
 	-- Background color presets: add the hex colors for the themes you use regularly.
 	-- Each theme has both a dark background and a light background.
@@ -49,7 +49,7 @@ function module.apply_to_config(config)
 	-- Change this to match your current neovim theme (use a key from the table above).
 	-- You can also override without editing this file via env vars:
 	--   WEZTERM_BACKGROUND_PRESET=catppuccin
-	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "onedark"
+	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "vscode"
 
 	local function background_color_for_appearance(appearance)
 		local preset = background_presets[theme_preset] or background_presets.ember
