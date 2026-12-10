@@ -48,7 +48,7 @@ function module.apply_to_config(config)
 	-- Change this to match your current neovim theme (use a key from the table above).
 	-- You can also override without editing this file via env vars:
 	--   WEZTERM_BACKGROUND_PRESET=catppuccin
-	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "mellifluous"
+	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "onedark"
 
 	local function background_color_for_appearance(appearance)
 		local preset = background_presets[theme_preset] or background_presets.ember
@@ -94,25 +94,25 @@ function module.apply_to_config(config)
 	config.window_decorations = "RESIZE"
 	config.hide_tab_bar_if_only_one_tab = true
 	config.window_padding = {
-		left = 0,
-		right = 0,
-		top = 0,
-		bottom = 0,
+		left = 8,
+		right = 8,
+		top = 8,
+		bottom = 8,
 	}
 
 	-- Background image (TEMP)
-	local config_dir = wezterm.config_dir
+	-- local config_dir = wezterm.config_dir
 	-- config.window_background_image = config_dir .. "/assets/wallpaperflare.com_wallpaper (5).jpg"
 	-- config.window_background_image = config_dir .. "/assets/carley-matt-XN4rKm6pUaY-unsplash.jpg"
 	-- config.window_background_image = config_dir .. "/assets/dark-love-wallpapers-6.jpg"
 	-- config.window_background_image = config_dir .. "/assets/zetong-li-aCusqffy5sy-unsplash-blurred.jpg"
 	-- config.window_background_image = config_dir .. "/assets/plain-bg.jpg"
-	config.window_background_image = config_dir .. "/assets/plain-bg-spotlight.jpg"
-	config.window_background_image_hsb = {
-		brightness = 0.12,
-		hue = 1.0,
-		saturation = 1.0,
-	}
+	-- config.window_background_image = config_dir .. "/assets/plain-bg-spotlight.jpg"
+	-- config.window_background_image_hsb = {
+	-- 	brightness = 0.24,
+	-- 	hue = 1.0,
+	-- 	saturation = 1.0,
+	-- }
 
 	-- Enable Windows backdrop effects (Windows 11)
 	-- config.win32_system_backdrop = "Acrylic" -- Options: 'Acrylic', 'Mica', 'Tabbed'
