@@ -43,17 +43,12 @@ function module.apply_to_config(config)
 			dark = "#282c34",
 			light = "#282c34",
 		},
-		-- others
-		obsidian = {
-			dark = "#1c1c1c",
-			light = "#ffffff",
-		},
 	}
 
 	-- Change this to match your current neovim theme (use a key from the table above).
 	-- You can also override without editing this file via env vars:
 	--   WEZTERM_BACKGROUND_PRESET=catppuccin
-	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "obsidian"
+	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "ember"
 
 	local function background_color_for_appearance(appearance)
 		local preset = background_presets[theme_preset] or background_presets.ember
