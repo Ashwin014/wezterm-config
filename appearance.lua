@@ -94,10 +94,10 @@ function module.apply_to_config(config)
 	config.window_decorations = "RESIZE"
 	config.hide_tab_bar_if_only_one_tab = true
 	config.window_padding = {
-		left = 8,
-		right = 8,
-		top = 8,
-		bottom = 8,
+		left = 6,
+		right = 6,
+		top = 6,
+		bottom = 6,
 	}
 
 	-- Background image (TEMP)
