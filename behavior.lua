@@ -13,6 +13,8 @@ function module.apply_to_config(config)
 	config.initial_cols = 130
 	config.initial_rows = 40
 
+	config.enable_scroll_bar = false
+
 	local has_pwsh = false
 	for dir in (os.getenv("PATH") or ""):gmatch("[^;]+") do
 		local f = io.open(dir .. "\\pwsh.exe", "r")
