@@ -100,6 +100,8 @@ function module.apply_to_config(config)
 		bottom = 0,
 	}
 
+	config.enable_scroll_bar = false
+
 	-- Background image (TEMP)
 	-- local config_dir = wezterm.config_dir
 	-- config.window_background_image = config_dir .. "/assets/wallpaperflare.com_wallpaper (5).jpg"
