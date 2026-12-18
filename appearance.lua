@@ -77,7 +77,13 @@ function module.apply_to_config(config)
 	end)
 
 	-- Polling fallback: keep the background color in sync with the system theme.
+	-- Throttled to run every 5th update-status event (~every 5s) to reduce CPU overhead.
+	local _update_status_tick = 0
 	wezterm.on("update-status", function(window, pane)
+		_update_status_tick = _update_status_tick + 1
+		if _update_status_tick % 5 ~= 0 then
+			return
+		end
 		local appearance = wezterm.gui.get_appearance()
 		local desired = background_color_for_appearance(appearance)
 		local overrides = window:get_config_overrides() or {}
@@ -101,26 +107,6 @@ function module.apply_to_config(config)
 	}
 
 	config.enable_scroll_bar = false
-
-	-- Background image (TEMP)
-	-- local config_dir = wezterm.config_dir
-	-- config.window_background_image = config_dir .. "/assets/wallpaperflare.com_wallpaper (5).jpg"
-	-- config.window_background_image = config_dir .. "/assets/carley-matt-XN4rKm6pUaY-unsplash.jpg"
-	-- config.window_background_image = config_dir .. "/assets/dark-love-wallpapers-6.jpg"
-	-- config.window_background_image = config_dir .. "/assets/zetong-li-aCusqffy5sy-unsplash-blurred.jpg"
-	-- config.window_background_image = config_dir .. "/assets/plain-bg.jpg"
-	-- config.window_background_image = config_dir .. "/assets/plain-bg-spotlight.jpg"
-	-- config.window_background_image_hsb = {
-	-- 	brightness = 0.24,
-	-- 	hue = 1.0,
-	-- 	saturation = 1.0,
-	-- }
-
-	-- Enable Windows backdrop effects (Windows 11)
-	-- config.win32_system_backdrop = "Acrylic" -- Options: 'Acrylic', 'Mica', 'Tabbed'
-
-	-- Enable macOS native blur
-	-- config.macos_window_background_blur = 20
 end
 
 return module

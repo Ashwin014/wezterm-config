@@ -13,15 +13,7 @@ function module.apply_to_config(config)
 	config.initial_cols = 130
 	config.initial_rows = 40
 
-	local has_pwsh = false
-	for dir in (os.getenv("PATH") or ""):gmatch("[^;]+") do
-		local f = io.open(dir .. "\\pwsh.exe", "r")
-		if f then
-			f:close()
-			has_pwsh = true
-			break
-		end
-	end
+	local has_pwsh = os.execute("where pwsh >nul 2>nul") == 0
 
 	if wezterm.target_triple:find("windows") then
 		if has_pwsh then
