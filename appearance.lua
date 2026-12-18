@@ -107,6 +107,12 @@ function module.apply_to_config(config)
 	}
 
 	config.enable_scroll_bar = false
+
+	-- Enable Windows backdrop effects (Windows 11)
+	-- config.win32_system_backdrop = "Acrylic" -- Options: 'Acrylic', 'Mica', 'Tabbed'
+
+	-- Enable macOS native blur
+	-- config.macos_window_background_blur = 20
 end
 
 return module
