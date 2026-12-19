@@ -26,17 +26,14 @@ function module.apply_to_config(config)
 			dark = {
 				background = "#1c1b19",
 				foreground = "#d8d0c0",
-				-- cursor_bg = "#d8d0c0",
-				cursor_bg = "#ffffff",
+				cursor_bg = "#d8d0c0",
 				cursor_fg = "#1c1b19",
 			},
 			light = {
 				background = "#e6dac4",
-				foreground = "#3a352c",
-				cursor_bg = "#3a352c",
-				-- cursor_bg = "#000000",
-				-- cursor_fg = "#e6dac4",
-				cursor_fg = "#ff0000",
+				foreground = "#1c1b19",
+				cursor_bg = "#1c1b19",
+				cursor_fg = "#e6dac4",
 			},
 		},
 		vscode = {
