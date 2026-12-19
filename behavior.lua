@@ -13,11 +13,23 @@ function module.apply_to_config(config)
 	config.initial_cols = 130
 	config.initial_rows = 40
 
-	local pwsh_result = os.execute("where pwsh >nul 2>nul")
-	local has_pwsh = pwsh_result == true or pwsh_result == 0
+	local function has_windows_exe(exe)
+		local path = os.getenv("PATH") or ""
+		for entry in path:gmatch("[^;]+") do
+			local dir = entry:gsub('^"(.*)"$', "%1"):gsub("[\\/]+$", "")
+			if dir ~= "" then
+				local f = io.open(dir .. "\\" .. exe, "rb")
+				if f then
+					f:close()
+					return true
+				end
+			end
+		end
+		return false
+	end
 
 	if wezterm.target_triple:find("windows") then
-		if has_pwsh then
+		if has_windows_exe("pwsh.exe") then
 			config.default_prog = { "pwsh" }
 		else
 			config.default_prog = { "powershell" }
