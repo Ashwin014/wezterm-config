@@ -19,29 +19,79 @@ function module.apply_to_config(config)
 	-- config.font = wezterm.font("Buena Mono")
 	config.font_size = 11.0
 
-	-- Background color presets: add the hex colors for the themes you use regularly.
-	-- Each theme has both a dark background and a light background.
+	-- Color presets: add dark and light colors for the themes you use regularly.
+	-- Each variant sets background, foreground, and cursor colors for readability.
 	local background_presets = {
 		ember = {
-			dark = "#1c1b19",
-			light = "#e6dac4",
+			dark = {
+				background = "#1c1b19",
+				foreground = "#d8d0c0",
+				cursor_bg = "#d8d0c0",
+				cursor_fg = "#1c1b19",
+			},
+			light = {
+				background = "#e6dac4",
+				foreground = "#3a352c",
+				cursor_bg = "#3a352c",
+				cursor_fg = "#e6dac4",
+			},
 		},
 		vscode = {
-			dark = "#1f1f1f",
-			light = "#ffffff",
+			dark = {
+				background = "#1f1f1f",
+				foreground = "#cccccc",
+				cursor_bg = "#cccccc",
+				cursor_fg = "#1f1f1f",
+			},
+			light = {
+				background = "#ffffff",
+				foreground = "#3b3b3b",
+				cursor_bg = "#3b3b3b",
+				cursor_fg = "#ffffff",
+			},
 		},
 		soviet = {
-			dark = "#292727",
-			light = "#ddd0b8",
+			dark = {
+				background = "#292727",
+				foreground = "#dfd6c7",
+				cursor_bg = "#dfd6c7",
+				cursor_fg = "#292727",
+			},
+			light = {
+				background = "#ddd0b8",
+				foreground = "#2a2623",
+				cursor_bg = "#2a2623",
+				cursor_fg = "#ddd0b8",
+			},
 		},
 		mellifluous = {
-			dark = "#1a1a1a",
-			light = "#e7e7e7",
+			dark = {
+				background = "#1a1a1a",
+				foreground = "#dadada",
+				cursor_bg = "#dadada",
+				cursor_fg = "#1a1a1a",
+			},
+			light = {
+				background = "#e7e7e7",
+				foreground = "#2b2b2b",
+				cursor_bg = "#2b2b2b",
+				cursor_fg = "#e7e7e7",
+			},
 		},
 		-- Helix themes
 		onedark = {
-			dark = "#282c34",
-			light = "#282c34",
+			dark = {
+				background = "#282c34",
+				foreground = "#abb2bf",
+				cursor_bg = "#abb2bf",
+				cursor_fg = "#282c34",
+			},
+			light = {
+				background = "#282c34",
+				foreground = "#abb2bf",
+				cursor_bg = "#abb2bf",
+				cursor_fg = "#282c34",
+			},
 		},
 	}
 
@@ -50,12 +100,39 @@ function module.apply_to_config(config)
 	--   WEZTERM_BACKGROUND_PRESET=catppuccin
 	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "onedark"
 
-	local function background_color_for_appearance(appearance)
+	local function colors_for_appearance(appearance)
 		local preset = background_presets[theme_preset] or background_presets.ember
 		if appearance and appearance:find("Dark") then
 			return preset.dark
 		end
 		return preset.light
+	end
+
+	local function apply_appearance_colors(target, desired)
+		local changed = false
+		for k, v in pairs(desired) do
+			if target[k] ~= v then
+				target[k] = v
+				changed = true
+			end
+		end
+		return changed
+	end
+
+	local function sync_appearance_colors(window)
+		local desired = colors_for_appearance(wezterm.gui.get_appearance())
+		local overrides = window:get_config_overrides() or {}
+		local current = overrides.colors
+		if not current then
+			current = {}
+			for k, v in pairs(window:effective_config().colors or {}) do
+				current[k] = v
+			end
+		end
+		if apply_appearance_colors(current, desired) then
+			overrides.colors = current
+			window:set_config_overrides(overrides)
+		end
 	end
 
 	local system_appearance = "Light"
@@ -66,20 +143,14 @@ function module.apply_to_config(config)
 		end
 	end
 	config.colors = config.colors or {}
-	config.colors.background = background_color_for_appearance(system_appearance)
+	apply_appearance_colors(config.colors, colors_for_appearance(system_appearance))
 
-	-- Live update the background color when the OS theme changes.
+	-- Live update theme colors when the OS theme changes.
 	wezterm.on("window-config-reloaded", function(window, pane)
-		local desired = background_color_for_appearance(wezterm.gui.get_appearance())
-		local overrides = window:get_config_overrides() or {}
-		overrides.colors = overrides.colors or {}
-		if overrides.colors.background ~= desired then
-			overrides.colors.background = desired
-			window:set_config_overrides(overrides)
-		end
+		sync_appearance_colors(window)
 	end)
 
-	-- Polling fallback: keep the background color in sync with the system theme.
+	-- Polling fallback: keep theme colors in sync with the system theme.
 	-- Throttled to run every 5th update-status event (~every 5s) to reduce CPU overhead.
 	local _update_status_tick = 0
 	wezterm.on("update-status", function(window, pane)
@@ -87,14 +158,7 @@ function module.apply_to_config(config)
 		if _update_status_tick % 5 ~= 0 then
 			return
 		end
-		local appearance = wezterm.gui.get_appearance()
-		local desired = background_color_for_appearance(appearance)
-		local overrides = window:get_config_overrides() or {}
-		overrides.colors = overrides.colors or {}
-		if overrides.colors.background ~= desired then
-			overrides.colors.background = desired
-			window:set_config_overrides(overrides)
-		end
+		sync_appearance_colors(window)
 	end)
 
 	-- Window styling
