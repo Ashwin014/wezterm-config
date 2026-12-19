@@ -39,14 +39,14 @@ function module.apply_to_config(config)
 		vscode = {
 			dark = {
 				background = "#1f1f1f",
-				foreground = "#cccccc",
-				cursor_bg = "#cccccc",
+				foreground = "#d4d4d4",
+				cursor_bg = "#ffffff",
 				cursor_fg = "#1f1f1f",
 			},
 			light = {
 				background = "#ffffff",
-				foreground = "#3b3b3b",
-				cursor_bg = "#3b3b3b",
+				foreground = "#1f1f1f",
+				cursor_bg = "#1f1f1f",
 				cursor_fg = "#ffffff",
 			},
 		},
@@ -100,7 +100,7 @@ function module.apply_to_config(config)
 	-- Change this to match your current neovim theme (use a key from the table above).
 	-- You can also override without editing this file via env vars:
 	--   WEZTERM_BACKGROUND_PRESET=catppuccin
-	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "ember"
+	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "soviet"
 
 	local function colors_for_appearance(appearance)
 		local preset = background_presets[theme_preset] or background_presets.ember
