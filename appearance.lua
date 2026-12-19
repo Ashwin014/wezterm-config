@@ -120,8 +120,22 @@ function module.apply_to_config(config)
 		return changed
 	end
 
+	local function get_system_appearance()
+		if wezterm.gui then
+			local ok, res = pcall(wezterm.gui.get_appearance)
+			if ok and res then
+				return res
+			end
+		end
+		return nil
+	end
+
 	local function sync_appearance_colors(window)
-		local desired = colors_for_appearance(wezterm.gui.get_appearance())
+		local appearance = get_system_appearance()
+		if not appearance then
+			return
+		end
+		local desired = colors_for_appearance(appearance)
 		local overrides = window:get_config_overrides() or {}
 		local current = overrides.colors
 		if not current then
@@ -136,13 +150,7 @@ function module.apply_to_config(config)
 		end
 	end
 
-	local system_appearance = "Light"
-	if wezterm.gui then
-		local ok, res = pcall(wezterm.gui.get_appearance)
-		if ok and res then
-			system_appearance = res
-		end
-	end
+	local system_appearance = get_system_appearance() or "Light"
 	config.colors = config.colors or {}
 	apply_appearance_colors(config.colors, colors_for_appearance(system_appearance))
 
