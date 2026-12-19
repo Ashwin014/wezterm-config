@@ -1,5 +1,4 @@
 -- Appearance: font, window styling, padding, background image options
--- (theme-agnostic; colors live in themes/*.lua)
 local wezterm = require("wezterm")
 
 local module = {}
@@ -100,7 +99,7 @@ function module.apply_to_config(config)
 	-- Change this to match your current neovim theme (use a key from the table above).
 	-- You can also override without editing this file via env vars:
 	--   WEZTERM_BACKGROUND_PRESET=catppuccin
-	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "mellifluous"
+	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "soviet"
 
 	local function colors_for_appearance(appearance)
 		local preset = background_presets[theme_preset] or background_presets.ember
