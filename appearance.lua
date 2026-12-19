@@ -53,14 +53,14 @@ function module.apply_to_config(config)
 		soviet = {
 			dark = {
 				background = "#292727",
-				foreground = "#dfd6c7",
-				cursor_bg = "#dfd6c7",
+				foreground = "#ddd0b8",
+				cursor_bg = "#ddd0b8",
 				cursor_fg = "#292727",
 			},
 			light = {
 				background = "#ddd0b8",
-				foreground = "#2a2623",
-				cursor_bg = "#2a2623",
+				foreground = "#292727",
+				cursor_bg = "#292727",
 				cursor_fg = "#ddd0b8",
 			},
 		},
