@@ -70,10 +70,13 @@ function module.apply_to_config(config)
 
 	-- Live update the background color when the OS theme changes.
 	wezterm.on("window-config-reloaded", function(window, pane)
+		local desired = background_color_for_appearance(wezterm.gui.get_appearance())
 		local overrides = window:get_config_overrides() or {}
 		overrides.colors = overrides.colors or {}
-		overrides.colors.background = background_color_for_appearance(wezterm.gui.get_appearance())
-		window:set_config_overrides(overrides)
+		if overrides.colors.background ~= desired then
+			overrides.colors.background = desired
+			window:set_config_overrides(overrides)
+		end
 	end)
 
 	-- Polling fallback: keep the background color in sync with the system theme.
