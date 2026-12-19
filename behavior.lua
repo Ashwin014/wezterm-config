@@ -13,7 +13,8 @@ function module.apply_to_config(config)
 	config.initial_cols = 130
 	config.initial_rows = 40
 
-	local has_pwsh = os.execute("where pwsh >nul 2>nul") == 0
+	local pwsh_result = os.execute("where pwsh >nul 2>nul")
+	local has_pwsh = pwsh_result == true or pwsh_result == 0
 
 	if wezterm.target_triple:find("windows") then
 		if has_pwsh then
