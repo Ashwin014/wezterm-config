@@ -83,7 +83,8 @@ function module.apply_to_config(config)
 			dark = {
 				background = "#282c34",
 				foreground = "#abb2bf",
-				cursor_bg = "#abb2bf",
+				-- cursor_bg = "#abb2bf",
+				cursor_bg = "#ffffff",
 				cursor_fg = "#282c34",
 			},
 			light = {
