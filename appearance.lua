@@ -67,15 +67,15 @@ function module.apply_to_config(config)
 		mellifluous = {
 			dark = {
 				background = "#1a1a1a",
-				foreground = "#dadada",
-				cursor_bg = "#dadada",
+				foreground = "#d9d9d9",
+				cursor_bg = "#d9d9d9",
 				cursor_fg = "#1a1a1a",
 			},
 			light = {
-				background = "#e7e7e7",
-				foreground = "#2b2b2b",
-				cursor_bg = "#2b2b2b",
-				cursor_fg = "#e7e7e7",
+				background = "#d9d9d9",
+				foreground = "#1a1a1a",
+				cursor_bg = "#1a1a1a",
+				cursor_fg = "#d9d9d9",
 			},
 		},
 		-- Helix themes
@@ -100,7 +100,7 @@ function module.apply_to_config(config)
 	-- Change this to match your current neovim theme (use a key from the table above).
 	-- You can also override without editing this file via env vars:
 	--   WEZTERM_BACKGROUND_PRESET=catppuccin
-	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "soviet"
+	local theme_preset = os.getenv("WEZTERM_BACKGROUND_PRESET") or "mellifluous"
 
 	local function colors_for_appearance(appearance)
 		local preset = background_presets[theme_preset] or background_presets.ember
