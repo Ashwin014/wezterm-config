@@ -77,6 +77,7 @@ function module.apply_to_config(config)
 				cursor_fg = "#d9d9d9",
 			},
 		},
+
 		-- Helix themes
 		onedark = {
 			dark = {
