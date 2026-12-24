@@ -5,7 +5,7 @@ local module = {}
 
 function module.apply_to_config(config)
 	-- Font
-	config.font = wezterm.font("JetBrains Mono")
+	-- config.font = wezterm.font("JetBrains Mono")
 	-- config.font = wezterm.font("Fira Code")
 	-- config.font = wezterm.font("Annotation Mono")
 	-- config.font = wezterm.font("Kode Mono")
@@ -15,8 +15,8 @@ function module.apply_to_config(config)
 	-- config.font = wezterm.font("VictorMono NF")
 	-- config.font = wezterm.font("psudoFont Liga Mono")
 	-- config.font = wezterm.font("Fragment Mono")
-	-- config.font = wezterm.font("Buena Mono")
-	config.font_size = 11.0
+	config.font = wezterm.font("Buena Mono")
+	config.font_size = 12.0
 
 	-- Color presets: add dark and light colors for the themes you use regularly.
 	-- Each variant sets background, foreground, and cursor colors for readability.
