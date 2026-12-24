@@ -177,10 +177,10 @@ function module.apply_to_config(config)
 	config.window_decorations = "RESIZE"
 	config.hide_tab_bar_if_only_one_tab = true
 	config.window_padding = {
-		left = 0,
-		right = 0,
-		top = 4,
-		bottom = 0,
+		left = 8,
+		right = 8,
+		top = 8,
+		bottom = 8,
 	}
 
 	config.enable_scroll_bar = false
