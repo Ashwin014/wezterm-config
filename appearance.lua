@@ -16,7 +16,7 @@ function module.apply_to_config(config)
 	-- config.font = wezterm.font("psudoFont Liga Mono")
 	-- config.font = wezterm.font("Fragment Mono")
 	-- config.font = wezterm.font("Buena Mono")
-	config.font_size = 11.0
+	config.font_size = 9.0
 
 	config.line_height = 1.11
 
